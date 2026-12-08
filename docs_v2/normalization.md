@@ -19,48 +19,59 @@ For our MajorMatch project, we want to create the databse system such that it sa
 **Relation:**
 
 ```text
-STUDENT(student_id, student_name, student_email, student_education_level)
+STUDENT(student_id)
 ```
 
 **Functional dependency:**
 
 ```text
-student_id → student_name, student_email, student_education_level
+student_id → student_id (trivial)
 ```
-
-### Closure
-
-```text
-student_id+ = {student_id}
-```
-
-Using the functional dependency:
-
-```text
-student_id → student_name, student_email, student_education_level
-```
-
-we get:
-
-```text
-student_id+ = {student_id, student_name, student_email, student_education_level}
-```
-
-Since the closure contains every attribute in `STUDENT`:
-
-```text
-student_id+ = STUDENT
-```
-
-Therefore, `student_id` is a **superkey**.
-
-The functional dependency satisfies BCNF.
+Since the table only contains one attribute
 
 **Conclusion:** `STUDENT` is in BCNF.
 
 ---
 
-## 5. STUDENT_INTEREST
+## 2. LANGUAGES
+
+**Relation:**
+
+```text
+LANGUAGES(language)
+```
+
+**Functional dependency:**
+
+```text
+language → language (trivial)
+```
+Since the table only contains one attribute
+
+**Conclusion:** `LANGUAGES` is in BCNF.
+
+---
+## 3. INTEREST
+
+**Relation:**
+
+```text
+INTEREST(interest_name)
+```
+
+**Functional dependency:**
+
+```text
+interest_name → interest_name (trivial)
+```
+Since the table only contains one attribute
+
+**Conclusion:** `INTEREST` is in BCNF.
+
+---
+
+
+## 4. STUDENT_INTEREST
 
 **Relation:**
 
@@ -91,11 +102,11 @@ The closure contains every attribute in `STUDENT_INTEREST`.
 
 Therefore, `(student_id, interest_name)` is a **superkey**.
 
-**Conclusion:** `STUDENT_INTEREST` is in BCNF.
+**Conclusion:** `STUDENT_INTEREST` is in BCNF. As we can also see this will be also the same for `SPEAK` where `(student_id, language)` is a **superkey**
 
 ---
 
-## 6. UNIVERSITY_STUDENT
+## 5. UNIVERSITY_STUDENT
 
 The original relation is:
 
@@ -127,7 +138,7 @@ Therefore, `student_id` is a **superkey**.
 
 ---
 
-## 7. DEGREE
+## 6. DEGREE
 
 **Relation:**
 
@@ -141,7 +152,7 @@ There are no non-trivial functional dependencies because the relation contains o
 
 ---
 
-## 8. HAS_PREREQUISITE
+## 7. HAS_PREREQUISITE
 
 **Relation:**
 
@@ -172,7 +183,7 @@ Therefore, `(major, subject)` is a **superkey**.
 
 ---
 
-## 9. PREREQUISITE
+## 8. PREREQUISITE
 
 **Relation:**
 
@@ -193,29 +204,25 @@ After removing the redundant student attributes from `UNIVERSITY_STUDENT`, the f
 ```text
 STUDENT(
     student_id PK,
-    student_name,
-    student_email,
-    student_education_level
-)
-
-SKILL(
-    skill_name PK
 )
 
 INTEREST(
     interest_name PK
 )
 
-STUDENT_SKILL(
-    student_id PK/FK,
-    skill_name PK/FK,
-    skill_level
-)
-
 STUDENT_INTEREST(
     student_id PK/FK,
     interest_name PK/FK
-    interest_level
+    has_interest
+)
+
+SPEAK(
+    student_id PK FK
+    language PK FK
+)
+
+LANGUAGES(
+    language PK
 )
 
 UNIVERSITY_STUDENT(
@@ -223,7 +230,7 @@ UNIVERSITY_STUDENT(
     major FK
 )
 
-MAJOR(
+DEGREE(
     major PK
 )
 
