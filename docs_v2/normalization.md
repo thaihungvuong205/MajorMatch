@@ -127,17 +127,17 @@ Therefore, `student_id` is a **superkey**.
 
 ---
 
-## 7. MAJOR
+## 7. DEGREE
 
 **Relation:**
 
 ```text
-MAJOR(major)
+DEGREE(major)
 ```
 
 There are no non-trivial functional dependencies because the relation contains only one attribute.
 
-**Conclusion:** `MAJOR` is in BCNF.
+**Conclusion:** `DEGREE` is in BCNF.
 
 ---
 
