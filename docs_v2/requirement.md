@@ -44,8 +44,22 @@ STUDENT N:N Interest
 ```
 
 ---
+## 4. Languages
 
-## 4. University Student Requirements
+A student can speak multiple languages and a language can be spoken by multiple students.
+
+Therefore, the relationship between students and languages is **many-to-many (M:N)**.
+
+The system shall store this relationship using `SPEAK`.
+
+### Relationship
+
+```text
+STUDENT N:N LANGUAGES
+```
+---
+
+## 5. University Student Requirements
 
 `UNIVERSITY_STUDENT` is a subtype of `STUDENT`.
 
@@ -80,7 +94,7 @@ UNIVERSITY_STUDENT(
 
 ---
 
-## 5. Degree Requirements
+## 6. Degree Requirements
 
 The system shall maintain a list of university majors.
 
@@ -98,7 +112,7 @@ DEGREE(
 
 ---
 
-## 6. Major Prerequisite Requirements
+## 7. Major Prerequisite Requirements
 
 A major may require multiple prerequisite subjects.
 
@@ -125,7 +139,7 @@ HAS_PREREQUISITE(
 
 ---
 
-## 7. Prerequisite Requirements
+## 8. Prerequisite Requirements
 
 The system shall maintain a list of prerequisite subjects.
 
@@ -141,7 +155,7 @@ PREREQUISITE(
 
 ---
 
-## 8. Database Integrity Requirements
+## 9. Database Integrity Requirements
 
 The database shall:
 
