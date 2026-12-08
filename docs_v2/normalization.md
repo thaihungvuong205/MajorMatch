@@ -106,7 +106,7 @@ UNIVERSITY_STUDENT(
 )
 ```
 
-Because `student_id` references `STUDENT(student_id)`, the student information is already determined by the student ID.
+Because `student_id` is the key of this relation, the student information is already determined by the student ID.
 
 Therefore, we have the functional dependency:
 
