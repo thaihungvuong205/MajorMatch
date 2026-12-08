@@ -80,11 +80,11 @@ UNIVERSITY_STUDENT(
 
 ---
 
-## 5. Major Requirements
+## 5. Degree Requirements
 
 The system shall maintain a list of university majors.
 
-Each major shall have a unique `major`.
+Each Degree shall have a unique `major`.
 
 The system shall store majors separately from students so that multiple students can belong to the same major.
 
@@ -111,7 +111,7 @@ The system shall use `HAS_PREREQUISITE` as an associative relation to represent 
 ### Relationship
 
 ```text
-MAJOR N:N PREREQUISITE
+DEGREE N:N PREREQUISITE
 ```
 
 The relational representation is:
