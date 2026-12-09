@@ -1,0 +1,78 @@
+mysql> create table languages(
+    -> language varchar(40) primary key
+    -> );
+
+mysql> create table speak(
+    -> student_id int,
+    -> language varchar(40),
+    -> primary key(student_id, language),
+    -> foreign key (student_id) references student(student_id),
+    -> foreign key (language) references languages(language)
+    -> );
+
+mysql> insert into languages values
+    -> ('Chinese'),
+    -> ('English'),
+    -> ('French'),
+    -> ('German'),
+    -> ('Japanese'),
+    -> ('Spanish')
+    -> ;
+ 
+mysql> insert into speak values
+    -> (1,'Chinese'),
+    -> (1,'French'),
+    -> (1,'German'),
+    -> (1,'Japanese'),
+    -> (1,'Spanish'),
+...
+    -> (998,'French'),
+    -> (998,'German'),
+    -> (998,'Japanese'),
+    -> (998,'Spanish'),
+    -> (999,'German')
+    -> ;
+
+mysql> alter table student_interest
+    -> drop foreign key student_interest_ibfk_2;
+
+mysql> alter table student_interest
+    -> add constraint fk_si_interest
+    -> foreign key (interest_name) references interest(interest_name)
+    -> on delete cascade
+    -> ;
+
+mysql> delete from interest
+    -> where interest_name in (
+    -> 'Chinese',
+    -> 'English',
+    -> 'French',
+    -> 'German',
+    -> 'Japanese',
+    -> 'Spanish'
+    -> );
+
+mysql> insert into prerequisite values
+    -> ('Math'),
+    -> ('English'),
+    -> ('Social Studies'),
+    -> ('Physics')
+    -> ;
+
+mysql> insert into has_prerequisite values
+    -> ('Biology','Math'),
+    -> ('Biology','Physics'),
+    -> ('Biology','English'),
+    -> ('Computer Science','Math'),
+    -> ('Computer Science','English'),
+    -> ('History','English'),
+    -> ('History','Social Studies'),
+    -> ('Mathematics','English'),
+    -> ('Mathematics','Math'),
+    -> ('Mathematics','Physics'),
+    -> ('Physics','Physics'),
+    -> ('Physics','Math'),
+    -> ('Physics','English'),
+    -> ('Psychology','English')
+    -> ;
+    
